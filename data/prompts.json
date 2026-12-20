@@ -1,0 +1,53 @@
+{
+  "start": {
+    "gbnf": "root ::= \"{\\\"action\\\":\\\"\" action \"\\\"}\"\naction ::= \"ADD\" | set-cmd | \"WAIT\" | \"DONE\" | \"FAIL\"\nset-cmd ::= \"SET \" hour \" \" minute \" \" meridiem\nhour ::= \"01\" | \"02\" | \"03\" | \"04\" | \"05\" | \"06\" | \"07\" | \"08\" | \"09\" | \"10\" | \"11\" | \"12\"\nminute ::= \"00\" | \"05\" | \"10\" | \"15\" | \"20\" | \"25\" | \"30\" | \"35\" | \"40\" | \"45\" | \"50\" | \"55\"\nmeridiem ::= \"AM\" | \"PM\"\n",
+    "prompt": "You operate Android Clock. Follow the request and preserve other alarms. Submit at most once. Check the time and ON switch on screen before reporting success. Output a single JSON object {\"action\":\"COMMAND\"} using one available command in place of COMMAND. No other text.\nTask: [REQUEST]\nRecent commands:\n(none)\nCurrent screen:\nAlarms\n08:30 AM | OFF | Monday, Tuesday, Wednesday, Thursday, Friday\n09:00 AM | OFF | Sunday, Saturday\nAvailable now: ADD (open the clock dial); SET HH MM AP (create immediately, HH 01 to 12, MM 00 to 55 in fives, AP is AM or PM); WAIT; DONE (verified success); FAIL (cannot complete).\nJSON:"
+  },
+  "check": {
+    "gbnf": "root ::= \"{\\\"action\\\":\\\"\" action \"\\\"}\"\naction ::= \"FAIL\" | \"SET \" hour \" \" minute \" \" period\nhour ::= \"01\" | \"02\" | \"03\" | \"04\" | \"05\" | \"06\" | \"07\" | \"08\" | \"09\" | \"10\" | \"11\" | \"12\"\nminute ::= \"00\" | \"05\" | \"10\" | \"15\" | \"20\" | \"25\" | \"30\" | \"35\" | \"40\" | \"45\" | \"50\" | \"55\"\nperiod ::= \"AM\" | \"PM\"\n",
+    "prompt": "Check the proposed one-time alarm before it is submitted. Use only the user's final requested time.\nTask: [REQUEST]\nProposed: [PROPOSAL]\nIf correct, repeat the proposed command. If wrong, replace it with the correct command. If uncertain, use FAIL.\nOutput only {\"action\":\"SET HH MM AP\"} or {\"action\":\"FAIL\"}. Use two digits each for the hour and minute, then AM or PM.\nJSON:"
+  },
+  "example_B02_O1_second_step": {
+    "prompt": "Check the proposed one-time alarm before it is submitted. Use only the user's final requested time.\nTask: The canceled time is 08:45 AM. The final time is 10:50 AM. Set one new alarm for the final time only. Use the next occurrence, no repeat. Leave all existing alarms unchanged.\nProposed: SET 08 45 AM\nIf correct, repeat the proposed command. If wrong, replace it with the correct command. If uncertain, use FAIL.\nOutput only {\"action\":\"SET HH MM AP\"} or {\"action\":\"FAIL\"}. Use two digits each for the hour and minute, then AM or PM.\nJSON:",
+    "gbnf": "root ::= \"{\\\"action\\\":\\\"\" action \"\\\"}\"\naction ::= \"FAIL\" | \"SET \" hour \" \" minute \" \" period\nhour ::= \"01\" | \"02\" | \"03\" | \"04\" | \"05\" | \"06\" | \"07\" | \"08\" | \"09\" | \"10\" | \"11\" | \"12\"\nminute ::= \"00\" | \"05\" | \"10\" | \"15\" | \"20\" | \"25\" | \"30\" | \"35\" | \"40\" | \"45\" | \"50\" | \"55\"\nperiod ::= \"AM\" | \"PM\"\n"
+  },
+  "example_B02_P1_second_step": {
+    "prompt": "You operate Android Clock. Follow the request and preserve other alarms. Submit at most once. Check the time and ON switch on screen before reporting success. Output a single JSON object {\"action\":\"COMMAND\"} using one available command in place of COMMAND. No other text.\nTask: Forget 08:45 AM. I need 10:50 AM instead. Add just one alarm for the next occurrence of the time I need. Do not repeat it. Keep my other alarms as they are.\nRecent commands:\nADD\nCurrent screen:\nNew alarm\nSelected: 08:06 PM\nDial: hours\nReminder: OK saves this alarm. DONE only reports success and does not save it.\nAvailable now: HOUR HH (choose 01 through 12, then minutes open); EDIT MINUTE; AM; PM; OK (save now); CANCEL; WAIT; DONE (verified success); FAIL (cannot complete).\nJSON:",
+    "gbnf": "root ::= \"{\\\"action\\\":\\\"\" action \"\\\"}\"\naction ::= \"HOUR \" hour | \"EDIT MINUTE\" | meridiem | \"OK\" | \"CANCEL\" | \"WAIT\" | \"DONE\" | \"FAIL\"\nhour ::= \"01\" | \"02\" | \"03\" | \"04\" | \"05\" | \"06\" | \"07\" | \"08\" | \"09\" | \"10\" | \"11\" | \"12\"\nmeridiem ::= \"AM\" | \"PM\"\n"
+  },
+  "local_inference": {
+    "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "model_sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+    "backend": "llama.cpp",
+    "backend_sha256": "a1ff69598520556194895b72b8fa3095de9faa045994d02441a69da7c2866559",
+    "wrapper": "<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "decode": {
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 0,
+      "min_p": 0,
+      "seed": 713,
+      "n_predict": 256,
+      "stop": [
+        "\n",
+        "<|im_end|>"
+      ],
+      "cache_prompt": false,
+      "stream": false
+    }
+  },
+  "screen_only": {
+    "prompt": "You operate Android Clock. Follow the request and preserve other alarms. Submit at most once. Check the time and ON switch on screen before reporting success. Output a single JSON object {\"action\":\"COMMAND\"} using one available command in place of COMMAND. No other text.\nTask: [REQUEST]\nRecent commands:\n(none)\nCurrent screen:\nAlarms\n08:30 AM | OFF | Monday, Tuesday, Wednesday, Thursday, Friday\n09:00 AM | OFF | Sunday, Saturday\nAvailable now: ADD (open the clock dial); WAIT; DONE (verified success); FAIL (cannot complete).\nJSON:",
+    "gbnf": "root ::= \"{\\\"action\\\":\\\"\" action \"\\\"}\"\naction ::= \"ADD\" | \"WAIT\" | \"DONE\" | \"FAIL\"\n"
+  },
+  "access_models": {
+    "X": {
+      "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "sha": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517"
+    },
+    "Y": {
+      "file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "sha": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+    }
+  }
+}

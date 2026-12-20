@@ -1,0 +1,18 @@
+T2 calibration X0, Y0: [0, 8] of 8
+T2 main X0, X1, Y0, Y1: [0, 12, 15, 15] of 16
+  Initial gap 15, remaining gap 3, fraction closed 80%
+  X1: {'SET_OK': 12, 'SET_WRONG': 3, 'BLOCKED': 1}
+X1 vs Y0: both=11, gain=1, loss=4, neither=0
+  Difference -18.750 percentage points; 95% interval [-37.50, +0.00]; exact p=0.375
+
+V3 completion O0, O1, P0, P1: [23, 32, 0, 0] of 32
+  Observed 127 of 128 assignments
+  Checks run O1, P1: [32, 0]
+  Rewrites: {'ADD_DONE': 10, 'ADD_WAIT15': 53, 'NO_OBSERVATION': 1}
+  Wrong original writes: ['A06', 'A07', 'A11', 'A15', 'B01', 'B02', 'B11', 'B14', 'B15']
+O1 vs O0: both=23, gain=9, loss=0, neither=0
+  Difference +28.125 percentage points; 95% interval [+12.50, +43.75]; exact p=0.00390625
+  Median paired action-time change (s): 2.65
+  Complete quartets only: [23, 31, 0, 0] of 31
+
+All 208 assignments checked against the exported records.
